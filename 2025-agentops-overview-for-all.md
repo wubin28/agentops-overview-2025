@@ -319,10 +319,10 @@ API Gateway（Kong）
    ┌──────────────────────────────┐
    │    适配器层（Adapter Layer）   │
    ├──────────────────────────────┤
-   │ ERP适配器（SOAP→REST）        │
-   │ MES适配器（数据库直连）        │
-   │ 气象API适配器（缓存+重试）     │
-   │ 空管系统适配器（协议转换）     │
+   │ ERP适配器（SOAP→REST）         │
+   │ MES适配器（数据库直连）         │
+   │ 气象API适配器（缓存+重试）      │
+   │ 空管系统适配器（协议转换）       │
    └──────────────────────────────┘
        ↓
    遗留系统集群
@@ -751,7 +751,7 @@ Agent A           Agent B           Agent C
 发送Command      发送Command      发送Command
    ↓                 ↓                 ↓
      ┌─────────────────────────────┐
-     │   Event Store（Kafka）      │
+     │   Event Store（Kafka）       │
      │  - TaskClaimed              │
      │  - TaskCompleted            │
      │  - TaskFailed               │
@@ -762,7 +762,7 @@ Agent A           Agent B           Agent C
      更新Read Model
             ↓
      ┌─────────────────┐
-     │   数据库视图    │
+     │   数据库视图      │
      │  - tasks_view   │
      │  - agents_view  │
      └─────────────────┘
@@ -831,9 +831,9 @@ State = {task_pool: ["task1", "task2"]}
    ↓ 异步同步
       ↓
 ┌─────────────────────────┐
-│   同步服务（WebSocket）  │
-│  - 检测到状态变更       │
-│  - 推送Delta到其他Agent │
+│   同步服务（WebSocket）   │
+│  - 检测到状态变更         │
+│  - 推送Delta到其他Agent  │
 └─────────────────────────┘
       ↓              ↓
 Agent B            Agent C
